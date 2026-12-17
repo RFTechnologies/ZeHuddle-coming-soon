@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ZeHuddle · Coming soon</title>
+  <meta name="description" content="ZeHuddle is Pakistan's new home for events, tickets and experiences. Launching soon." />
+  <meta name="theme-color" content="#171717" />
+  <meta property="og:title" content="ZeHuddle · Coming soon" />
+  <meta property="og:description" content="Events, tickets and experiences in Pakistan. Launching soon." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="favicon.ico" sizes="any" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --orange: #f05537;
+      --orange-soft: #f9b6a6;
+      --charcoal: #171717;
+      --ink: #111111;
+    }
+    * { box-sizing: border-box; margin: 0; }
+    html, body { height: 100%; }
+    body {
+      font-family: Poppins, "Segoe UI", Arial, sans-serif;
+      color: #fff;
+      background: var(--ink);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* The photo: put your image next to this file as background.jpg. Until then the brand glow shows on charcoal. */
+    .stage {
+      position: relative;
+      min-height: 100svh;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      padding: clamp(20px, 4vw, 40px);
+      isolation: isolate;
+      overflow: hidden;
+      background:
+        radial-gradient(60% 55% at 85% 10%, rgb(240 85 55 / 0.35), transparent 70%),
+        radial-gradient(45% 50% at 5% 100%, rgb(240 85 55 / 0.18), transparent 70%),
+        var(--ink);
+    }
+    .stage::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      background: url("background.jpg") center / cover no-repeat;
+      transform: scale(1.04);
+      animation: drift 24s ease-in-out infinite alternate;
+    }
+    /* Darkens the photo so the white text always reads, warmer at the bottom. */
+    .stage::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background:
+        linear-gradient(180deg, rgb(17 17 17 / 0.55) 0%, rgb(17 17 17 / 0.35) 40%, rgb(17 17 17 / 0.9) 100%),
+        radial-gradient(70% 60% at 50% 110%, rgb(240 85 55 / 0.35), transparent 70%);
+    }
+    @keyframes drift { to { transform: scale(1.12) translateY(-1.5%); } }
+
+    header { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .logo { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: #fff; }
+    .logo svg { height: 34px; width: auto; display: block; }
+    .logo span { font-weight: 700; font-size: 26px; letter-spacing: -0.04em; line-height: 1; }
+    .pill {
+      font-size: 13px; font-weight: 600;
+      padding: 8px 14px; border-radius: 999px;
+      background: rgb(255 255 255 / 0.1);
+      border: 1px solid rgb(255 255 255 / 0.16);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      display: inline-flex; align-items: center; gap: 8px; white-space: nowrap;
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--orange); box-shadow: 0 0 0 0 rgb(240 85 55 / 0.6); animation: pulse 2s infinite; }
+    @keyframes pulse { 70% { box-shadow: 0 0 0 10px rgb(240 85 55 / 0); } 100% { box-shadow: 0 0 0 0 rgb(240 85 55 / 0); } }
+
+    main { align-self: center; max-width: 880px; padding: 48px 0; }
+    .kicker { font-size: 13px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: var(--orange-soft); }
+    h1 {
+      margin-top: 18px;
+      font-size: clamp(2.6rem, 8vw, 6rem);
+      font-weight: 800;
+      line-height: 0.98;
+      letter-spacing: -0.045em;
+    }
+    h1 em { font-style: normal; color: var(--orange); }
+    .lede { margin-top: 22px; max-width: 520px; font-size: clamp(1rem, 1.6vw, 1.15rem); line-height: 1.6; color: rgb(255 255 255 / 0.82); }
+
+    .tags { margin-top: 30px; display: flex; flex-wrap: wrap; gap: 10px; }
+    .tags span {
+      font-size: 14px; font-weight: 500; padding: 9px 16px; border-radius: 999px;
+      background: rgb(255 255 255 / 0.08); border: 1px solid rgb(255 255 255 / 0.14);
+    }
+
+    footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 13px; color: rgb(255 255 255 / 0.6); }
+
+    /* One entrance on load, then still. */
+    .rise { opacity: 0; transform: translateY(18px); animation: rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .d1 { animation-delay: 0.1s; } .d2 { animation-delay: 0.22s; } .d3 { animation-delay: 0.34s; } .d4 { animation-delay: 0.46s; }
+    @keyframes rise { to { opacity: 1; transform: none; } }
+
+    @media (prefers-reduced-motion: reduce) {
+      .stage::before, .dot { animation: none; }
+      .rise { animation: none; opacity: 1; transform: none; }
+    }
+    @media (max-width: 640px) { .br { display: none; } }
+    @media (max-width: 520px) {
+      .pill { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <header class="rise">
+      <a class="logo" href="/" aria-label="ZeHuddle">
+        <svg viewBox="20 0 660 410" aria-hidden="true">
+          <path d="M90 0H610Q680 0 680 70V135Q625 170 680 205V340Q680 410 610 410H90Q20 410 20 340V205Q75 170 20 135V70Q20 0 90 0Z" fill="#F05537" />
+          <text x="350" y="282" text-anchor="middle" font-size="230" font-weight="700" letter-spacing="-6" fill="#fff" font-family="Poppins, Arial, sans-serif">Ze</text>
+        </svg>
+        <span>Huddle</span>
+      </a>
+      <span class="pill"><span class="dot"></span>Launching soon</span>
+    </header>
+
+    <main>
+      <p class="kicker rise d1">Coming soon to Pakistan</p>
+      <h1 class="rise d2">Your next night out<br class="br" />starts <em>here.</em></h1>
+      <p class="lede rise d3">
+        ZeHuddle is the new home for concerts, qawwali nights, comedy, festivals and parties. Find something to do,
+        book in seconds, or sell out your own event.
+      </p>
+      <div class="tags rise d4" aria-label="What ZeHuddle is for">
+        <span>Events</span><span>Tickets</span><span>Experiences</span>
+      </div>
+    </main>
+
+    <footer class="rise d4">
+      <span>© <span id="y">2026</span> ZeHuddle</span>
+      <span>zehuddle.com</span>
+    </footer>
+  </div>
+  <script>document.getElementById("y").textContent = new Date().getFullYear();</script>
+</body>
+</html>
