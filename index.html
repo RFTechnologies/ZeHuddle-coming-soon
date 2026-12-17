@@ -55,7 +55,7 @@
     @keyframes drift { to { transform: scale(1.08) translate(-1%, -1.5%); } }
     @keyframes float { to { transform: translate(3vmax, 2vmax) scale(1.08); } }
 
-    .page { min-height: 100svh; display: grid; grid-template-rows: auto 1fr auto auto; padding: max(20px, env(safe-area-inset-top)) var(--pad) 0; }
+    .page { min-height: 100svh; display: grid; grid-template-rows: auto auto auto auto auto; padding: max(20px, env(safe-area-inset-top)) var(--pad) 0; }
     header { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 4px; }
     .logo { display: inline-flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; }
     .logo svg { height: 34px; width: auto; display: block; transition: transform 0.5s var(--ease); }
@@ -72,6 +72,7 @@
     .hero {
       align-self: center; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); align-items: center;
       gap: clamp(24px, 5vw, 72px); padding: clamp(32px, 6vh, 72px) 0; max-width: 1320px; width: 100%; margin: 0 auto;
+      min-height: calc(100svh - 150px);
     }
     .kicker { display: inline-flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--orange-soft); }
     .kicker::before { content: ""; width: 28px; height: 2px; border-radius: 2px; background: var(--orange); }
@@ -127,6 +128,37 @@
     .spark svg { display: block; }
     .s1 { left: 4%; top: 10%; } .s2 { right: 2%; top: 24%; animation-delay: -1s; } .s3 { left: 14%; bottom: 10%; animation-delay: -2s; color: var(--orange); }
     @keyframes twinkle { 0%, 100% { opacity: 0.2; transform: scale(0.7) rotate(0deg); } 50% { opacity: 1; transform: scale(1) rotate(45deg); } }
+
+
+    /* Why ZeHuddle: the organizer features */
+    .why { max-width: 1320px; width: 100%; margin: 0 auto; padding: clamp(48px, 9vh, 110px) 0 clamp(56px, 10vh, 120px); }
+    .why-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px 40px; }
+    .why h2 { font-size: clamp(2rem, 4.4vw, 3.4rem); font-weight: 800; line-height: 1.02; letter-spacing: -0.045em; max-width: 14ch; }
+    .why-head p { max-width: 420px; color: rgb(255 255 255 / 0.7); line-height: 1.6; }
+    .grid { margin-top: clamp(28px, 5vh, 48px); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+    .card {
+      position: relative; display: flex; flex-direction: column; gap: 12px; padding: 24px;
+      border-radius: 24px; background: rgb(255 255 255 / 0.04); border: 1px solid var(--line);
+      transition: transform 0.4s var(--ease), border-color 0.4s var(--ease), background 0.4s var(--ease);
+    }
+    .card:hover { transform: translateY(-4px); border-color: rgb(240 85 55 / 0.5); background: rgb(240 85 55 / 0.06); }
+    .ic { width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; background: rgb(240 85 55 / 0.14); color: var(--orange); }
+    .ic svg { width: 22px; height: 22px; }
+    .card h3 { margin-top: 6px; font-size: 18px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; }
+    .card p { font-size: 14.5px; line-height: 1.55; color: rgb(255 255 255 / 0.66); }
+    .card.big { background: linear-gradient(150deg, #f37a5e, #f05537 45%, #a8331c); border-color: transparent; justify-content: space-between; }
+    .card.big:hover { background: linear-gradient(150deg, #f37a5e, #f05537 45%, #a8331c); }
+    .card.big strong { font-size: clamp(22px, 2vw, 28px); font-weight: 800; line-height: 1.08; letter-spacing: -0.035em; }
+    .card.big span { font-size: 14px; color: rgb(255 255 255 / 0.85); }
+    @media (max-width: 1100px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 560px) {
+      .grid { grid-template-columns: minmax(0, 1fr); }
+      .why-head { text-align: left; }
+      .card { padding: 20px; flex-direction: row; flex-wrap: wrap; align-items: center; column-gap: 14px; }
+      .card h3 { margin-top: 0; flex: 1; }
+      .card p { flex-basis: 100%; }
+      .card.big { flex-direction: column; align-items: flex-start; gap: 10px; }
+    }
 
     .band {
       margin: 0 calc(var(--pad) * -1); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: rgb(255 255 255 / 0.03);
@@ -199,8 +231,8 @@
         <p class="kicker rise d1">Coming soon to Pakistan</p>
         <h1 class="rise d2"><span class="nb">Plan it.</span> <span class="nb">Book it.</span><br /><span class="script">Huddle up!</span></h1>
         <p class="lede rise d3">
-          ZeHuddle is the new home for concerts, qawwali nights, comedy, festivals and parties. Find your next plan,
-          book in seconds, or sell out your own event.
+          An open platform where anyone can sign up and start organizing events. Planning a concert, sports event,
+          university function or party? Create your event and start selling tickets within minutes.
         </p>
         <div class="launch rise d4">
           <div><small>For fans</small><strong>Tickets in <em>seconds</em></strong></div>
@@ -243,6 +275,23 @@
           </div>
           <div class="stub"><div><small>Date</small><b>Soon</b></div><div class="qr" data-seed="1"></div></div>
         </article>
+      </div>
+    </section>
+
+    <section class="why" aria-labelledby="why">
+      <div class="why-head">
+        <h2 id="why">Why choose ZeHuddle?</h2>
+        <p>Concerts, sports, university functions or parties: everything you need to run your event and get paid.</p>
+      </div>
+      <div class="grid">
+          <article class="card"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/><rect x="3" y="3" width="18" height="18" rx="5"/></svg></span><h3>Easy event setup</h3><p>Sign up and have your event live within minutes.</p></article>
+          <article class="card"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12h8"/></svg></span><h3>Zero commission</h3><p>No platform fee on your event earnings.</p></article>
+          <article class="card"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18v12H3z"/><path d="M3 11h18M16 15h2"/></svg></span><h3>Quick payouts</h3><p>Withdraw your earnings quickly and conveniently.</p></article>
+          <article class="card"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V4h3M20 7V4h-3M4 17v3h3M20 17v3h-3M8 12h8"/></svg></span><h3>Smart ticket scanning</h3><p>Verify tickets and check guests in with our dedicated scanning app.</p></article>
+          <article class="card"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg></span><h3>Complete organizer dashboard</h3><p>Track everything about your events in one place.</p></article>
+          <article class="card"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><h3>Detailed sales reports</h3><p>Follow ticket, parking and shop sales as they happen.</p></article>
+          <article class="card"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></span><h3>Exportable reports</h3><p>Download your sales data and reports whenever you need them.</p></article>
+          <article class="card big"><strong>Your event. Your earnings. Your control.</strong><span>Get ready to organize, manage and grow your events with ZeHuddle.</span></article>
       </div>
     </section>
 
